@@ -27,6 +27,7 @@ A working prototype is being developed on the `feature/environmental-data-explor
 - [Application source](app.py)
 - [Data client and indicator definitions](data.py)
 - [Setup instructions](HOW-TO-RUN.md)
+- [Streamlit deployment guide](STREAMLIT-DEPLOYMENT.md)
 - [Automated tests](tests/test_data.py)
 
 To run locally, install `requirements.txt` and execute `streamlit run app.py`. The app requires an internet connection to retrieve data. It is an educational prototype, not a real-time monitoring system.
