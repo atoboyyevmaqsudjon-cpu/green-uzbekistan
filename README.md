@@ -22,7 +22,7 @@ Green Uzbekistan is an independent initiative focused on making environmental kn
 
 ## Environmental Data Explorer
 
-A working prototype is being developed on the `feature/environmental-data-explorer` branch. It uses the World Bank Indicators API to display selected Uzbekistan environmental indicators, chart historical observations, and export data as CSV.
+The working prototype is included in the `main` branch. It uses the World Bank Indicators API to display selected Uzbekistan environmental indicators, chart historical observations, and export data as CSV.
 
 - [Application source](app.py)
 - [Data client and indicator definitions](data.py)
