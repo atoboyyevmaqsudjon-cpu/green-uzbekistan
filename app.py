@@ -31,7 +31,7 @@ with st.sidebar:
         options=list(INDICATORS),
         format_func=lambda code: INDICATORS[code]["label"],
     )
-    start_year = st.slider("Starting year", min_value=1990, max_value=2025, value=2000)
+    start_year = st.slider("Starting year", min_value=1990, max_value=2026, value=2000)
     refresh = st.button("Refresh data", use_container_width=True)
     st.divider()
     st.caption("Data availability varies by indicator. The latest observation may not be from the current year.")
