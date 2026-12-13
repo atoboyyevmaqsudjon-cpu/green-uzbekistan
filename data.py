@@ -77,6 +77,19 @@ INDICATORS: dict[str, dict[str, str]] = {
 def parse_world_bank_response(payload: Any, indicator_code: str) -> pd.DataFrame:
     """Convert a World Bank Indicators API JSON response into observations."""
     if not isinstance(payload, list) or len(payload) < 2:
+        # World Bank may return a one-element message envelope for archived
+        # or invalid indicator codes, sometimes with HTTP 200.
+        if isinstance(payload, list) and payload and isinstance(payload[0], dict):
+            messages = payload[0].get("message")
+            if messages:
+                if isinstance(messages, list):
+                    details = "; ".join(
+                        str(item.get("value") or item.get("key") or item)
+                        for item in messages
+                    )
+                else:
+                    details = str(messages)
+                raise ValueError(f"World Bank API error: {details}")
         raise ValueError("Unexpected World Bank API response format.")
 
     records = payload[1]
