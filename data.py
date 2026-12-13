@@ -4,10 +4,11 @@ from typing import Any
 
 import pandas as pd
 import requests
+import streamlit as st
 
 API_BASE = "https://api.worldbank.org/v2/country/UZB/indicator"
 START_YEAR = 1990
-END_YEAR = 2025
+END_YEAR = 2026
 TIMEOUT_SECONDS = 20
 
 INDICATORS: dict[str, dict[str, str]] = {
@@ -113,6 +114,7 @@ def parse_world_bank_response(payload: Any, indicator_code: str) -> pd.DataFrame
     return frame
 
 
+@st.cache_data(ttl=21600)
 def fetch_indicator_data(indicator_code: str) -> pd.DataFrame:
     """Fetch annual observations for one configured Uzbekistan indicator."""
     if indicator_code not in INDICATORS:
