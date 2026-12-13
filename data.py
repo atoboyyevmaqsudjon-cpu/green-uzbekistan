@@ -51,24 +51,24 @@ INDICATORS: dict[str, dict[str, str]] = {
             "ER.H2O.FWTL.ZS?format=json&per_page=100"
         ),
     },
-    "EN.ATM.CO2E.PC": {
-        "label": "CO₂ emissions (metric tons per capita)",
-        "unit": "metric tons per capita",
+    "EN.GHG.CO2.PC.CE.AR5": {
+        "label": "CO₂ emissions excluding LULUCF per capita",
+        "unit": "t CO₂e per capita",
         "description": (
-            "Carbon dioxide emissions per person. This is an emissions indicator, "
-            "not a complete measure of a country's environmental impact."
+            "Annual carbon dioxide emissions per person, expressed in tonnes of CO₂ "
+            "equivalent and excluding land use, land-use change and forestry (LULUCF)."
         ),
         "methodology": (
-            "Use the year shown with each observation. The series may have a "
-            "reporting lag and its coverage can differ from newer emissions "
-            "datasets. Consult the World Bank indicator page for source notes "
-            "and the latest available metadata."
+            "This is the current World Bank WDI successor to the archived series. The data are "
+            "compiled by the European Commission JRC EDGAR database and distributed through "
+            "the World Bank. Estimates exclude emissions/removals from LULUCF. "
+            ""
         ),
-        "chart_title": "CO₂ emissions per capita",
-        "source_url": "https://data.worldbank.org/indicator/EN.ATM.CO2E.PC?locations=UZ",
+        "chart_title": "CO₂ emissions excluding LULUCF per capita",
+        "source_url": "https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5?locations=UZ",
         "api_url": (
             "https://api.worldbank.org/v2/country/UZB/indicator/"
-            "EN.ATM.CO2E.PC?format=json&per_page=100"
+            "EN.GHG.CO2.PC.CE.AR5?format=json&per_page=100"
         ),
     },
 }
@@ -77,6 +77,19 @@ INDICATORS: dict[str, dict[str, str]] = {
 def parse_world_bank_response(payload: Any, indicator_code: str) -> pd.DataFrame:
     """Convert a World Bank Indicators API JSON response into observations."""
     if not isinstance(payload, list) or len(payload) < 2:
+        # World Bank may return a one-element message envelope for archived
+        # or invalid indicator codes, sometimes with HTTP 200.
+        if isinstance(payload, list) and payload and isinstance(payload[0], dict):
+            messages = payload[0].get("message")
+            if messages:
+                if isinstance(messages, list):
+                    details = "; ".join(
+                        str(item.get("value") or item.get("key") or item)
+                        for item in messages
+                    )
+                else:
+                    details = str(messages)
+                raise ValueError(f"World Bank API error: {details}")
         raise ValueError("Unexpected World Bank API response format.")
 
     records = payload[1]
