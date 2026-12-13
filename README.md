@@ -20,6 +20,18 @@ Green Uzbekistan is an independent initiative focused on making environmental kn
 - [Environmental research sources](UZBEKISTAN-ENVIRONMENTAL-RESEARCH.md) — selected official and international data and research sources.
 - [Development and maintenance plan](DEVELOPMENT-AND-MAINTENANCE.md) — practical next steps and how progress will be documented.
 
+## Environmental Data Explorer
+
+A working prototype is being developed on the `feature/environmental-data-explorer` branch. It uses the World Bank Indicators API to display selected Uzbekistan environmental indicators, chart historical observations, and export data as CSV.
+
+- [Application source](app.py)
+- [Data client and indicator definitions](data.py)
+- [Setup instructions](HOW-TO-RUN.md)
+- [Streamlit deployment guide](STREAMLIT-DEPLOYMENT.md)
+- [Automated tests](tests/test_data.py)
+
+To run locally, install `requirements.txt` and execute `streamlit run app.py`. The app requires an internet connection to retrieve data. It is an educational prototype, not a real-time monitoring system.
+
 ## How AI is used
 
 AI may support drafting, translation, summarization, and the preparation of learning activities. It is not treated as an authoritative source. Before publication, factual claims should be checked against primary sources, dates and geographic scope should be stated, and AI assistance should be disclosed where relevant. Personal or sensitive information should not be entered into public AI tools.
