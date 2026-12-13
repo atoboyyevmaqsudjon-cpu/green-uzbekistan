@@ -48,6 +48,15 @@ At this early stage, useful contributions include:
 
 Please open an issue before making substantial changes so the scope can be discussed. Contributions should be respectful, evidence-based, and clearly distinguish facts from proposals.
 
+## Contributing and project policies
+
+- [Contribution guidelines](CONTRIBUTING.md)
+- [Code of conduct](CODE_OF_CONDUCT.md)
+- [Security policy](SECURITY.md)
+- [Changelog](CHANGELOG.md)
+
+Bug reports and feature requests can be opened using the repository's issue templates.
+
 ## Project information
 
 - **Type:** Independent environmental education initiative
