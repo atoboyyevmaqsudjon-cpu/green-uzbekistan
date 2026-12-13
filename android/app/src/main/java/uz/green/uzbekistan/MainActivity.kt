@@ -1,6 +1,7 @@
 package uz.green.uzbekistan
 
 import android.annotation.SuppressLint
+import android.app.Activity
 import android.app.DownloadManager
 import android.content.Context
 import android.net.Uri
@@ -13,9 +14,8 @@ import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.widget.Toast
-import androidx.activity.ComponentActivity
 
-class MainActivity : ComponentActivity() {
+class MainActivity : Activity() {
     private lateinit var webView: WebView
     private val appUrl = "https://green-uzbekistan.streamlit.app/"
 
@@ -44,19 +44,19 @@ class MainActivity : ComponentActivity() {
 
         webView.webViewClient = object : WebViewClient() {
             override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
-                val uri = request.url
-                return uri.scheme != "https" && uri.scheme != "http"
+                val scheme = request.url.scheme
+                return scheme != "https" && scheme != "http"
             }
         }
         webView.webChromeClient = WebChromeClient()
 
-        webView.setDownloadListener(DownloadListener { url, userAgent, contentDisposition, mimeType, _ ->
+        webView.setDownloadListener(DownloadListener { url, userAgent, _, mimeType, _ ->
             try {
                 val request = DownloadManager.Request(Uri.parse(url)).apply {
                     setMimeType(mimeType)
                     addRequestHeader("User-Agent", userAgent)
                     CookieManager.getInstance().getCookie(url)?.let { addRequestHeader("Cookie", it) }
-                    setTitle("Green Uzbekistan download")
+                    setTitle("Green Uzbekistan data")
                     setDescription("Downloading file")
                     setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
                     setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, "green-uzbekistan-data.csv")
@@ -69,11 +69,7 @@ class MainActivity : ComponentActivity() {
             }
         })
 
-        if (savedInstanceState == null) {
-            webView.loadUrl(appUrl)
-        } else {
-            webView.restoreState(savedInstanceState)
-        }
+        if (savedInstanceState == null) webView.loadUrl(appUrl) else webView.restoreState(savedInstanceState)
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
