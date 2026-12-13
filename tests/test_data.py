@@ -1,3 +1,10 @@
+from pathlib import Path
+import sys
+
+# Ensure the repository root is importable when pytest runs from different
+# working directories or CI runners.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 from data import parse_world_bank_response
 
 
@@ -34,4 +41,4 @@ def test_invalid_response_raises_value_error():
     except ValueError as exc:
         assert "Unexpected" in str(exc)
     else:
-        raise AssertionError("Expected ValueError for invalid API response")
+        raise AssertionError("Expected ValueError for invalid response")
