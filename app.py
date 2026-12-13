@@ -44,8 +44,12 @@ st.markdown(f"### {indicator['label']}")
 st.write(indicator["description"])
 st.caption(f"Unit: {indicator['unit']} · Indicator code: {selected_code}")
 
+@st.cache_data(ttl=21600)
+def load_indicator_data(code: str):
+    return fetch_indicator_data(code)
+
 try:
-    data = fetch_indicator_data(selected_code)
+    data = load_indicator_data(selected_code)
 except Exception as exc:
     st.error(
         "The data provider could not be reached or returned an unexpected response. "
