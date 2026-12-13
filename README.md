@@ -57,6 +57,10 @@ Please open an issue before making substantial changes so the scope can be discu
 
 Bug reports and feature requests can be opened using the repository's issue templates.
 
+## Licence
+
+This project is licensed under the [MIT License](LICENSE).
+
 ## Project information
 
 - **Type:** Independent environmental education initiative
