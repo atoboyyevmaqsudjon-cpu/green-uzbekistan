@@ -1,56 +1,51 @@
-# green-uzbekistan
-An independent initiative promoting environmental awareness, sustainability education, and youth engagement in Uzbekistan.
 # 🌱 Green Uzbekistan
 
-### Promoting Environmental Awareness and Education in Uzbekistan
+**Environmental awareness, education, and responsible technology for young people and communities in Uzbekistan.**
 
-## About the Initiative
+Green Uzbekistan is an independent initiative focused on making environmental knowledge more accessible and encouraging informed participation in environmental protection. This repository is the public home for the initiative's educational materials, research notes, and development plans.
 
-Green Uzbekistan is an independent environmental initiative dedicated to raising environmental awareness and promoting environmental education across Uzbekistan.
+> **Project status:** Early-stage initiative. The activities and tools described as future or proposed work are plans, not claims of completed implementation.
 
-The initiative aims to make environmental knowledge more accessible, particularly among young people, and encourage individuals and communities to take an active role in protecting the environment.
+## Our three pillars
 
-## 🎯 Mission
+1. **Environmental education** — explain environmental topics in clear, accessible language and connect learning to Uzbekistan's context.
+2. **AI for sustainability** — explore responsible uses of AI for learning, translation, research assistance, and public communication, with human fact-checking.
+3. **Youth engagement** — encourage young people to learn, discuss environmental challenges, and participate in future activities.
 
-To promote environmental awareness, strengthen environmental literacy, and inspire responsible attitudes towards nature and sustainability.
+## Explore the repository
 
-## Key Focus Areas
+- [Project goals](PROJECT-GOALS.md) — objectives and intended direction.
+- [Environmental education in Uzbekistan](ENVIRONMENTAL-EDUCATION.md) — introductory learning material and suggested resources.
+- [AI for sustainability](AI-FOR-SUSTAINABILITY.md) — potential AI applications and responsible-use principles.
+- [Environmental research sources](UZBEKISTAN-ENVIRONMENTAL-RESEARCH.md) — selected official and international data and research sources.
+- [Development and maintenance plan](DEVELOPMENT-AND-MAINTENANCE.md) — practical next steps and how progress will be documented.
 
-- Environmental awareness and education
-- Climate change awareness
-- Environmental responsibility among young people
-- Sustainable lifestyles and responsible consumption
-- Community engagement in environmental protection
-- Artificial intelligence for environmental education
+## How AI is used
 
-## 🤖 Artificial Intelligence & Technology
+AI may support drafting, translation, summarization, and the preparation of learning activities. It is not treated as an authoritative source. Before publication, factual claims should be checked against primary sources, dates and geographic scope should be stated, and AI assistance should be disclosed where relevant. Personal or sensitive information should not be entered into public AI tools.
 
-Green Uzbekistan explores the potential of Artificial Intelligence (AI) and digital technologies to improve environmental education and public engagement.
+## How to contribute
 
-AI will be used as a supporting tool to:
+At this early stage, useful contributions include:
 
-- **Educational Content Creation:** Develop accessible educational materials about climate change, biodiversity, pollution, and sustainability.
-- **AI-Powered Learning:** Explore interactive learning experiences that help young people understand environmental challenges.
-- **Research and Information:** Support the analysis and summarization of environmental reports, studies, and publicly available information.
-- **Multilingual Accessibility:** Make environmental educational resources more accessible through translation and adaptation into Uzbek, English, and Russian.
-- **Digital Awareness Campaigns:** Support the development of educational infographics, presentations, and digital awareness materials.
-- **Youth Innovation:** Encourage young people to explore responsible applications of AI in addressing environmental challenges.
+- suggesting corrections with a source;
+- proposing accessible educational topics;
+- improving translations (Uzbek, English, or Russian);
+- identifying authoritative environmental datasets;
+- proposing youth-learning activities.
 
-AI-generated information will be reviewed and verified before being shared as educational content. AI will complement human knowledge, research, and community engagement rather than replace them.
+Please open an issue before making substantial changes so the scope can be discussed. Contributions should be respectful, evidence-based, and clearly distinguish facts from proposals.
 
-## 🌍 Vision
+## Project information
 
-A greener and more environmentally conscious Uzbekistan where environmental education, digital innovation, and youth participation contribute to a sustainable future.
+- **Type:** Independent environmental education initiative
+- **Location:** Uzbekistan
+- **Founder / maintainer:** Maqsudjon Atoboyev
+- **Current focus:** Environmental awareness, education, AI literacy, and youth engagement
 
-## 📍 Location
+## Contact and feedback
 
-Uzbekistan
-
-## Project Information
-
-- **Type:** Independent Environmental Initiative
-- **Founder:** Maqsudjon Atoboyev
-- **Focus:** Environmental Awareness, Education, and AI for Sustainability
+Use [GitHub Issues](../../issues) to suggest a topic, report an error, or propose a contribution.
 
 ---
 
