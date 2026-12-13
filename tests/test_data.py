@@ -42,3 +42,25 @@ def test_invalid_response_raises_value_error():
         assert "Unexpected" in str(exc)
     else:
         raise AssertionError("Expected ValueError for invalid response")
+
+
+def test_api_error_envelope_is_reported_clearly():
+    payload = [
+        {
+            "message": [
+                {
+                    "id": "175",
+                    "key": "Series Archived",
+                    "value": "The requested series has been archived.",
+                }
+            ]
+        }
+    ]
+
+    try:
+        parse_world_bank_response(payload, "OLD.CODE")
+    except ValueError as exc:
+        assert "World Bank API error" in str(exc)
+        assert "archived" in str(exc).lower()
+    else:
+        raise AssertionError("Expected a clear API error for an archived series")
