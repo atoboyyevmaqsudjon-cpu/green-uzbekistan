@@ -15,8 +15,8 @@ st.set_page_config(
 
 # Images are hosted on Wikimedia Commons. Attribution and license links are
 # displayed below the visual gallery.
-URUNGACH_IMAGE = "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/%D0%92%D0%B8%D0%B4_%D0%9D%D0%B8%D0%B6%D0%BD%D0%B8%D0%B9_%D0%A3%D1%80%D1%83%D0%BD%D0%B3%D0%B0%D1%87.jpg/1280px-%D0%92%D0%B8%D0%B4_%D0%9D%D0%B8%D0%B6%D0%BD%D0%B8%D0%B9_%D0%A3%D1%80%D1%83%D0%BD%D0%B3%D0%B0%D1%87.jpg"
-ARAL_IMAGE = "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Graveyard_of_Ships_%28Aral_sea%29.jpg/1280px-Graveyard_of_Ships_%28Aral_sea%29.jpg"
+URUNGACH_IMAGE = "https://commons.wikimedia.org/wiki/Special:FilePath/Вид_Нижний_Урунгач.jpg?width=1280"
+ARAL_IMAGE = "https://commons.wikimedia.org/wiki/Special:FilePath/Graveyard_of_Ships_(Aral_sea).jpg?width=1280"
 
 st.markdown(
     """
@@ -204,4 +204,4 @@ with st.expander("Photo credits and licenses"):
 
 with st.expander("About Green Uzbekistan"):
     st.write("Green Uzbekistan is an early-stage independent environmental education initiative. This explorer is an educational prototype, not a substitute for official measurements, professional analysis, or local monitoring.")
-    st.markdown("[Project repository](https://github.com/atoyboyevmaqsudjon-cpu/green-uzbekistan)")
+    st.markdown("[Project repository](https://github.com/atoboyyevmaqsudjon-cpu/green-uzbekistan)")
